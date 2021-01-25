@@ -239,3 +239,25 @@ Then the hous'r App will use AJAX to update the fave status button by changing t
 
 When I click either button on a photo that is already favorited
 Then either nothing will happen in the database and an alert will be sent to the browser or the row in the photos table will be updated if it is different from what is already there.
+
+# View User Page
+As a logged in user, I want to be able to view my own "homepage".
+
+# Questions
+How will a user navigate to their own page?
+By clicking on "You" in the nav bar.
+
+Should we show something different for a new user because there will be no photos?
+When there are no photos, show an extra link in the middle of the page that redirects to /photos with an invitation to "Add/Upload photos".
+
+What will happen when a user clicks on a photo name?
+The same thing that happens when they click on a photo name in the /photos view. They will be redirected to the detailed view of the photo at /photos/:id(\\d+).
+
+Will users be able to remove photos?
+As a stretch goal, a "remove" button will be available next to photos, only when a user is looking at their own photos. This will remove photos by deleting the coresponding entry in the database with a DELETE request to /photos. The correction row in the table will be found using where with the photoId and userId.
+
+# Acceptance Criteria
+Given that I'm a logged-in user and
+
+When I click on the names of photos
+Then I will be redirected to that photos detailed page view at /photo/:id(\\d+)
