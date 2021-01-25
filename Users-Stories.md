@@ -288,7 +288,7 @@ When I'm on the /comments/new route
 Then there will be a comment form with the one field (described above) and a "Submit" button to submit the form.
 
 When I try to fill out the form with empty inputs press the "Submit" button
-Then at the top of the form, I will see a red message "Comments fields cannot be empty"
+Nothing will happen.
 
 When I try to fill out the form with valid inputs and press press Enter or press the "Submit" button
 Then I will be redirected to the detailed view of the photo I reviewed /photo/:id(\\d+)
