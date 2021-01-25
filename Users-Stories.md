@@ -157,7 +157,7 @@ Then I will be redirect to /photo/:id(\\d+)
 View Specific Photo
 As a logged in user I want to view a list of photos so that I can find new photos that might interest me.
 
-#Questions
+# Questions
 
 What information will be available on the detailed photo view?
 Photo Name (name)
