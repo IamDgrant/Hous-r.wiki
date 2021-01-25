@@ -157,11 +157,11 @@ Then I will be redirect to /photo/:id(\\d+)
 View Specific Photo
 As a logged in user I want to view a list of photos so that I can find new photos that might interest me.
 
-Questions
+#Questions
 
 What information will be available on the detailed photo view?
 Photo Name (name)
-# of views, # of faves, # of comments
+Number of views, Number of faves, Number of comments
 When photo was taken.
 A detailed description of the photo itself.
 The user name (userName, with an anchor and href to that user's page /users/:id(\\d+)) of the user who created the photo.
