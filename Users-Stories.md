@@ -175,3 +175,35 @@ Given that I am a logged-in user
 When I am viewing a specific photo
 Then I will see the photo at /photos/:id(\\d+) that shows name, description, userName, buttons to follow, and all connected comments. Each coment will show user and reviewText.
 
+# Post Photo
+As a registered user, I want to add new photos to the site, so that I and others can comment them and add them to our favorites.
+
+# Questions
+What route will be used to get to the "post photo" form?
+User will be directed to a "Upload Photo" form via the /photos/new route
+The form will use a method of POST with an action of /photos
+
+What fields will be shown on the form?
+Name (name), add description, add tag, add people, add to album, add to group.
+addedBy will be set on the backend to id of user who is logged in and posting new photo
+
+What happens when a user enters invalid credentials?
+Use express middleware to send error to a front end error display text field
+
+Where will we redirect a user after posting new photo?
+To that detailed view page of the newly created photo (/photo/:id(\\d+))
+
+Is this photo in the user’s "home" by default?
+No, but they will have an option to add it in the detailed view of the photo.
+
+How will we protect from cross-site request forgery?
+We will use the csurf package
+
+# Acceptance Criteria
+Given that I am a logged-in user
+
+When I fill in the post photo form with valid information
+Then the new photo appears listed.
+
+When I add invalid or missing information to the form and attempt to submit
+Then the form validations fail and return me to the form with an error message.
