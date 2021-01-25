@@ -23,3 +23,22 @@ Should logging in use session-based or use token-based authentication?
 
 How will we protect from cross-site request forgery?
 We will use the csurf package
+
+Acceptance Criteria
+Given that I'm a logged-out user and
+
+When I'm on the /login route
+Then there will be a login form with an email and password field and a "Login" button to submit the form.
+
+When I try to fill out the form with an invalid email and password combination and the "Login" button
+Then at the top of the form, I will see a red message "Invalid climber credentials :( Please try again."
+
+When I try to fill out the form with a valid email and password and press the "Login" button
+Then I will be redirected to my profile page at /users/:id(\\d+) route.
+
+When I try to navigate to any route on GoodTrees
+Then I will be redirected to the /login route
+Given that I am a logged-in user
+
+When I refresh a page
+Then I will still be logged in and stay on that page
