@@ -261,3 +261,34 @@ Given that I'm a logged-in user and
 
 When I click on the names of photos
 Then I will be redirected to that photos detailed page view at /photo/:id(\\d+)
+
+# Comment Photo
+As a logged in user, I want to be able to comment photos so that I and others read see my comments.
+
+# Questions
+How will a user access the comment form for a photo?
+User will click on a comment button which will redirect them to /comments/new
+
+What is included on the comment form for the photo?
+Comment text
+
+What type of elements are used for those form items?
+commentText: textarea
+
+Where should the user be redirected after commenting?
+User will be redirected to the detailed view of the photo they reviewed /photo/:id(\\d+)
+
+How will we protect from cross-site request forgery?
+We will use the csurf package
+
+# Acceptance Criteria
+Given that I'm a logged-in user and
+
+When I'm on the /comments/new route
+Then there will be a comment form with the one field (described above) and a "Submit" button to submit the form.
+
+When I try to fill out the form with empty inputs press the "Submit" button
+Then at the top of the form, I will see a red message "Comments fields cannot be empty"
+
+When I try to fill out the form with valid inputs and press press Enter or press the "Submit" button
+Then I will be redirected to the detailed view of the photo I reviewed /photo/:id(\\d+)
