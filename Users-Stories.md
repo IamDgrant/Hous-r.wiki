@@ -86,3 +86,92 @@ Then at the top of the form, I will see a red message Invalid user inputs :( ple
 
 When I try to fill out the form with a valid email and password and press press Enter or press the "Login" button
 Then I will be redirected to my user page at /users/:id(\\d+).
+
+Nav Bar
+As a logged in user, I want to see a Nav Bar at the top of the page, so I can navigate between pages and logout.
+
+Questions
+What will the nav bar allow the user to do?
+Navigate between pages and logout
+
+Which pages will there be links to in the nav bar?
+"You" /users/:id(\\d+), "Explore" /explore/, and as a stretch goal, "Search Field" /search, Upload button to upload photos and user button with drop down options
+
+How will the links be made?
+Using anchor tags with an href to the corresponding page.
+
+How will the nav bar allow a user to logout?
+Using an anchor tag with an href to /logout
+
+When a user clicks the logout button, what page will they be redirected to?
+First to /logout to handle the logout, and that route handler will redirect them to /login
+
+How will the nav bar be created?
+Using an unordered list.
+
+Will there be anything else on the nav bar outside of the links?
+Before the links, it will have the hous'r logo.
+
+Acceptance Criteria
+Given that I am a logged-in user
+
+When I click logout
+Then I will be redirected via the href on the anchor tag to /logout and that route handler will log me out and redirect me to /login
+
+When I click on "You"
+Then I will be redirected via the href on the anchor tag to /users/:id(\\d+) using their own id.
+
+When I click on "Explore"
+Then I will be redirected via the href on the anchor tag to /search
+
+Explore
+As a logged in user I want to view a list of photos so that I can find new photos that might interest me.
+
+Questions
+
+How many photos will the user be able to see on the screen at a time?
+All photos will be visible as they scroll, but it will depend on mediascreen size, potentially 16 as a good starting point
+
+What information will users be able to see on photos in the list?
+Basic information including name and cityState, like button, comment button
+The photo of the house will be an anchor with an href to the detailed view of that tree (/trees/:id(\\d+)).
+
+How will the photos be ordered?
+Photos will be ordered by PK as a default, search and filter options will be a stretch goal.
+
+What route is used to view photos?
+A GET request to /photos
+
+What happens when a user clicks on a specific tree?
+The user is redirected to the detailed photo view at /photo/:id(\\d+)
+
+Acceptance Criteria
+Given that I am a logged-in user
+
+When I use the option to view photos
+Then a list of all photos shows up ordered by PK showing each photo name, cityState, likes and comments button.
+
+When I click on a specific photo
+Then I will be redirect to /photo/:id(\\d+)
+
+View Specific Photo
+As a logged in user I want to view a list of photos so that I can find new photos that might interest me.
+
+Questions
+
+What information will be available on the detailed photo view?
+Photo Name (name)
+# of views, # of faves, # of comments
+When photo was taken.
+A detailed description of the photo itself.
+The user name (userName, with an anchor and href to that user's page /users/:id(\\d+)) of the user who created the photo.
+Buttons to follow user.
+An unordered list of all connected comments
+Each comment will show user (reviewer) and the comment text.
+
+Acceptance Criteria
+Given that I am a logged-in user
+
+When I am viewing a specific photo
+Then I will see the photo at /photos/:id(\\d+) that shows name, description, userName, buttons to follow, and all connected comments. Each coment will show user and reviewText.
+
