@@ -67,3 +67,17 @@ Schema for PostgresQL using Sequelize ORM
 ### Model Associations:
 * Sequelize `Comment` `belongsTo` `models.User`
 * Sequelize `Comment` `belongsTo` `models.Photo`
+
+## Tags
+
+| Attribute Name | Attribute Type |            Constraints           |
+|:--------------:|:--------------:|:--------------------------------:|
+| id             | int            | not null, primary key            |
+| tagById.       | int            | not null                         |
+| tagName        | string         | not null,30 char or less, FK     |
+| createdAt      | datetime       | not null                         |
+| updatedAt      | datetime       | not null                         |
+
+### Model Associations:
+* Sequelize `Tags` `belongsTo` `models.User`
+
