@@ -207,3 +207,35 @@ Then the new photo appears listed.
 
 When I add invalid or missing information to the form and attempt to submit
 Then the form validations fail and return me to the form with an error message.
+
+# Mark photo as"fave"
+As a logged-in user I want to be able to click a button so that I can "fave" a photo
+
+# Questions
+Where will the buttons be available for a user?
+On the detailed view of trees (/trees/:id(\\d+))
+Also on the photo itself
+
+How would the page let the user know a photo has been marked as "fave"?
+By changing the text and color dynamically without refreshing entire page(AJAX)
+
+How would our app handle updating the database?
+Changing the BOOLEAN value to true for “fave” and false for not fave.
+
+Will users be able to mark photos from the discover page?
+Marking photos will be available anytime the photo is shown and hovered over.
+
+Will users be able to remove photos from their user "home"?
+As a stretch goal, a "remove" button will be available next to photos.
+
+What will happen if a user clicks on "fave" and the photo is already "fave'd"?
+A new row in the photos table will not be created, rather it will be changed if they clicked a different button or nothing will happen if it already exists. As such, any time a user clicks one of these buttons, we will have to first check if a connection already exists. If it already exists with the button they clicked, we can send an alert to the browser that says "You have already favorited this photo".
+
+# Acceptance Criteria
+Given I am a logged-in user
+
+When I click the “fave” button
+Then the hous'r App will use AJAX to update the fave status button by changing the color of house icon to filled in.
+
+When I click either button on a photo that is already favorited
+Then either nothing will happen in the database and an alert will be sent to the browser or the row in the photos table will be updated if it is different from what is already there.
