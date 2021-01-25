@@ -1,7 +1,7 @@
-Login
+# Login
 As an unauthorized user, I want to be able to login to the website via a form, so that I can access my private information.
 
-Questions
+# Questions
 How will a user login?
 User will login via email and password
 
@@ -24,7 +24,7 @@ Should logging in use session-based or use token-based authentication?
 How will we protect from cross-site request forgery?
 We will use the csurf package
 
-Acceptance Criteria
+# Acceptance Criteria
 Given that I'm a logged-out user and
 
 When I'm on the /login route
@@ -43,10 +43,10 @@ Given that I am a logged-in user
 When I refresh a page
 Then I will still be logged in and stay on that page
 
-Sign Up
+# Sign Up
 As an unauthorized user, I want to be able to sign up for the website via a signup form, so that I can access hous'r.
 
-Questions
+# Questions
 Will the user enter a username and an email address to signup?
 User will enter a First Name, Last Name, Age, Email and password to signup.
 
@@ -72,7 +72,7 @@ Use express middleware to send error to a front end error display text field
 How will we protect from cross-site request forgery?
 We will use the csurf package
 
-Acceptance Criteria
+# Acceptance Criteria
 Given that I'm a logged-out user and
 
 When I'm on the /login route
@@ -87,10 +87,10 @@ Then at the top of the form, I will see a red message Invalid user inputs :( ple
 When I try to fill out the form with a valid email and password and press press Enter or press the "Login" button
 Then I will be redirected to my user page at /users/:id(\\d+).
 
-Nav Bar
+# Nav Bar
 As a logged in user, I want to see a Nav Bar at the top of the page, so I can navigate between pages and logout.
 
-Questions
+# Questions
 What will the nav bar allow the user to do?
 Navigate between pages and logout
 
@@ -112,7 +112,7 @@ Using an unordered list.
 Will there be anything else on the nav bar outside of the links?
 Before the links, it will have the hous'r logo.
 
-Acceptance Criteria
+# Acceptance Criteria
 Given that I am a logged-in user
 
 When I click logout
@@ -124,10 +124,10 @@ Then I will be redirected via the href on the anchor tag to /users/:id(\\d+) usi
 When I click on "Explore"
 Then I will be redirected via the href on the anchor tag to /search
 
-Explore
+# Explore
 As a logged in user I want to view a list of photos so that I can find new photos that might interest me.
 
-Questions
+# Questions
 
 How many photos will the user be able to see on the screen at a time?
 All photos will be visible as they scroll, but it will depend on mediascreen size, potentially 16 as a good starting point
@@ -145,7 +145,7 @@ A GET request to /photos
 What happens when a user clicks on a specific tree?
 The user is redirected to the detailed photo view at /photo/:id(\\d+)
 
-Acceptance Criteria
+# Acceptance Criteria
 Given that I am a logged-in user
 
 When I use the option to view photos
@@ -169,7 +169,7 @@ Buttons to follow user.
 An unordered list of all connected comments
 Each comment will show user (reviewer) and the comment text.
 
-Acceptance Criteria
+# Acceptance Criteria
 Given that I am a logged-in user
 
 When I am viewing a specific photo
