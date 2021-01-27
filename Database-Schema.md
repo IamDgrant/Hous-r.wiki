@@ -42,6 +42,7 @@ Schema for PostgresQL using Sequelize ORM
 |:--------------:|:--------------:|:----------------------------------:|
 | id             | int            | not null, primary key              |
 | name           | string         | not null, unique, 30 chars or less |
+| imgUrl         | string         | not null                           |
 | location       | text           | not null                           |
 | description    | text           | not null                           |
 | adderId        | int            | not null, references Users table   |
