@@ -1,6 +1,6 @@
 Schema for PostgresQL using Sequelize ORM
 
-## Users
+## User
 
 | Attribute Name | Attribute Type |             Constraints            |
 |:--------------:|:--------------:|:----------------------------------:|
@@ -21,7 +21,7 @@ Schema for PostgresQL using Sequelize ORM
 ### Other details
 * `hashedPassword` - type of STRING.BINARY in sequelize
 
-## Albums
+## Album
 
 | Attribute Name | Attribute Type |             Constraints            |
 |:--------------:|:--------------:|:----------------------------------:|
@@ -37,7 +37,7 @@ Schema for PostgresQL using Sequelize ORM
 * Sequelize `Albums` `hasMany` `models.Photo` through Photo_Albums table
 * Sequelize `Albums` `belongsToOne` `models.User`
 
-## Photos 
+## Photo
 | Attribute Name | Attribute Type |             Constraints            |
 |:--------------:|:--------------:|:----------------------------------:|
 | id             | int            | not null, primary key              |
@@ -54,7 +54,7 @@ Schema for PostgresQL using Sequelize ORM
 * Sequelize `Photo` `hasMany` `models.Comment`
 * Sequelize `Photo` `belongsToMany` `models.User` through `Photo_Albums` join table, `foreignKey: 'albumId'`
 
-## Comments
+## Comment
 
 | Attribute Name | Attribute Type |            Constraints           |
 |:--------------:|:--------------:|:--------------------------------:|
@@ -69,7 +69,7 @@ Schema for PostgresQL using Sequelize ORM
 * Sequelize `Comment` `belongsTo` `models.User`
 * Sequelize `Comment` `belongsTo` `models.Photo`
 
-## Tags
+## Tag
 
 | Attribute Name | Attribute Type |            Constraints           |
 |:--------------:|:--------------:|:--------------------------------:|
